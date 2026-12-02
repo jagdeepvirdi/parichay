@@ -43,6 +43,7 @@ export default defineConfig({
       input: {
         landing: resolve(import.meta.dirname, 'index.html'),
         app: resolve(import.meta.dirname, 'app/index.html'),
+        privacy: resolve(import.meta.dirname, 'privacy.html'),
       },
     },
   },

@@ -105,8 +105,8 @@ export function ScanScreen() {
         <div className="text-left"><Link to="/" className="inline-flex items-center gap-2 font-semibold text-white no-underline"><ArrowLeft size={17} />Close scanner</Link><h1 className="mb-0 mt-4 font-display text-2xl font-bold">Scan a card</h1></div>
         <div className="scan-frame" aria-hidden="true" />
         <div className="scan-state" role="status" aria-live="polite">
-          {state === 'denied' && <><strong>Camera access is off</strong><span className="mt-1 text-sm text-white/80">Allow camera access in your browser settings, then reopen the scanner.</span></>}
-          {state === 'unsupported' && <><strong>This browser can’t access a camera</strong><span className="mt-1 text-sm text-white/80">Try opening Parichay in your device’s browser.</span></>}
+          {state === 'denied' && <><strong>Camera access is off</strong><span className="mt-1 text-sm text-white/80">Allow camera access for Parichay in your device settings, then reopen the scanner.</span></>}
+          {state === 'unsupported' && <><strong>This device can’t access a camera</strong><span className="mt-1 text-sm text-white/80">Try opening Parichay in your phone’s main browser.</span></>}
           {state === 'scanning' && <><strong>Point your camera at their QR code</strong><span className="mt-1 text-sm text-white/80">The scan happens on your device.</span></>}
         </div>
       </div>

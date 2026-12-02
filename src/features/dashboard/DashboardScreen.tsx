@@ -69,7 +69,7 @@ export function DashboardScreen() {
         </div>
 
         <div className="section-stack">
-          <p className="m-0 px-1 text-xs leading-5 text-ink-dim">Private by design. Your profile and contacts are stored in this browser and stay available offline.</p>
+          <p className="m-0 px-1 text-xs leading-5 text-ink-dim">Private by design. Your profile and contacts are stored on this device and stay available offline.</p>
         </div>
       </div>
     </div>
