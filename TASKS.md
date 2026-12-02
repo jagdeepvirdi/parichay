@@ -1,0 +1,47 @@
+﻿---
+project: parichay
+created: 2026-11-07T07:25:28Z
+last_updated: 2026-12-02T15:30:00Z
+---
+
+# TASKS
+
+## Done: Android / Play Store packaging (2026-12-02)
+
+Route chosen: **Trusted Web Activity (TWA)** via Bubblewrap, wrapping the live PWA at
+`https://parichay.jagdeepsinghvirdi.com/app/`. Package ID: `com.jagdeepsinghvirdi.parichay`. Personal Play account.
+
+- [x] Audited the PWA: manifest, service worker, icons, Vercel deploy all Play-ready
+- [x] `android/twa-manifest.json`, `android/README.md`, `.gitignore` rules for keystore and build output (commit fd393fd)
+- [x] `privacy.html` (Play-required policy page) at `/privacy.html`, linked from landing footer and Settings; added as a Vite build input (c030ef5)
+- [x] `navigator.storage.persist()` in `src/main.tsx` so Android is less likely to evict IndexedDB (c030ef5)
+- [x] Copy fixes: "this browser" to "this device"; scanner messages no longer say "browser settings" (c030ef5)
+- [x] Backup and restore in Settings: `src/lib/backup.ts` (pure build/parse/validate), `src/db/backup.ts` (export + atomic replace in a Dexie transaction), two-tap confirm before replacing, 8 new tests (784569c)
+- [x] Pushed to `main`; `/privacy.html` verified live (HTTP 200)
+- [x] Release keystore created: `android/parichay-release.keystore`, alias `parichay` (git-ignored)
+
+Checks at last commit: typecheck, lint clean; 33 tests pass; Settings verified at 375px with no overflow.
+
+## Next (in order)
+
+- [ ] **Back up the keystore and its password** outside the repo (password manager + private Drive/USB). Losing either means no more updates under this key.
+- [ ] Build: in a normal terminal (the `!` prompt has no stdin), `cd android` then `npx @bubblewrap/cli build`. Answer Y to the SDK download; JDK 17 is at `C:\Program Files\Java\jdk-17.0.18`. Produces `app-release-bundle.aab` and `app-release-signed.apk`
+- [ ] Install the signed APK on a real phone and test: camera scan (permission prompt, denied flow), `.vcf` export, backup download and restore, Android back button, offline launch. Expect a URL bar until assetlinks is live
+- [ ] Play Console: create the app, enable **Play App Signing**, upload the `.aab` to a **closed testing** track
+- [ ] Store listing: short and long description, screenshots, icon, privacy policy URL `https://parichay.jagdeepsinghvirdi.com/privacy.html`, Data safety form (no data collected or shared), content rating, target audience
+- [ ] Copy the SHA-256 from Play Console under Setup > App signing and give it to Claude, which will write `public/.well-known/assetlinks.json` (package `com.jagdeepsinghvirdi.parichay`) and deploy. Also add the upload-key SHA-256 (`keytool -list -v -keystore android/parichay-release.keystore`) so local builds verify too
+- [ ] Verify `https://parichay.jagdeepsinghvirdi.com/.well-known/assetlinks.json` returns JSON and the URL bar is gone in the installed app
+- [ ] Recruit **12 testers** for a closed test running **14 days** (required for new personal accounts before applying for production access), then apply for production
+- [ ] Bump `appVersion` and `appVersionCode` in `android/twa-manifest.json` for every release
+
+## Open decisions / later
+
+- [ ] If the `.vcf` blob download fails inside the TWA, switch to `navigator.share({ files })` with the current download as fallback
+- [ ] Revisit **Capacitor** (v1.1) if testers lose data to Chrome clearing site data. It gives app-private storage, but needs Filesystem and Share plugins for the `.vcf` (check hard rule 3 first) and native camera permission wiring
+- [ ] Add a Google Play badge link to the landing page once the app is live
+- [ ] Add a contact email to `privacy.html` if wanted (currently points to GitHub issues)
+- [ ] Not yet tested on a real phone (also noted in CLAUDE.md)
+
+## Backlog
+
+- [ ] Automated tests for the Dexie hooks and the camera/scan loop
