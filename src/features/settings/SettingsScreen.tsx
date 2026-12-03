@@ -55,14 +55,14 @@ export function SettingsScreen() {
         <section className="surface surface-pad">
           <h2 className="surface-title mb-1">Your privacy</h2>
           <div className="settings-row">
-            <div className="flex items-start gap-3"><LockKeyhole className="mt-1 text-accent" size={19} /><div><div className="font-semibold">Your details stay here</div><p className="surface-copy mb-0 mt-1 text-sm">Parichay has no account or sync. Your profile, groups and contacts are kept on this device.</p></div></div>
+            <div className="flex min-w-0 flex-1 items-start gap-3"><LockKeyhole className="mt-1 shrink-0 text-accent" size={19} /><div><div className="font-semibold">Your details stay here</div><p className="surface-copy mb-0 mt-1 text-sm">Parichay has no account or sync. Your profile, groups and contacts are kept on this device.</p></div></div>
           </div>
           <div className="settings-row">
-            <div className="flex items-start gap-3"><WifiOff className="mt-1 text-accent" size={19} /><div><div className="font-semibold">Works offline</div><p className="surface-copy mb-0 mt-1 text-sm">Cards are created and scanned on your device. No network connection is needed to exchange details.</p></div></div>
+            <div className="flex min-w-0 flex-1 items-start gap-3"><WifiOff className="mt-1 shrink-0 text-accent" size={19} /><div><div className="font-semibold">Works offline</div><p className="surface-copy mb-0 mt-1 text-sm">Cards are created and scanned on your device. No network connection is needed to exchange details.</p></div></div>
           </div>
-          <div className="settings-row">
-            <div className="flex items-start gap-3"><Database className="mt-1 text-accent" size={19} /><div><div className="font-semibold">Choose what you share</div><p className="surface-copy mb-0 mt-1 text-sm">Pick a share preset and adjust individual fields. Phone numbers also follow your card privacy setting.</p></div></div>
-            <Link className="secondary-button shrink-0" to="/card">My card <ArrowRight size={16} /></Link>
+          <div className="settings-row flex-wrap">
+            <div className="flex min-w-0 flex-[1_1_15rem] items-start gap-3"><Database className="mt-1 shrink-0 text-accent" size={19} /><div><div className="font-semibold">Choose what you share</div><p className="surface-copy mb-0 mt-1 text-sm">Pick a share preset and adjust individual fields. Phone numbers also follow your card privacy setting.</p></div></div>
+            <Link className="secondary-button shrink-0 ml-8" to="/card">My card <ArrowRight size={16} /></Link>
           </div>
         </section>
         <section className="surface surface-pad">
