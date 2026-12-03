@@ -20,7 +20,7 @@
     "alias": "parichay"
   },
   "appVersionName": "1.0.0",
-  "appVersionCode": 1,
+  "appVersionCode": 2,
   "splashScreenFadeOutDuration": 300,
   "shortcuts": [],
   "generatorApp": "bubblewrap-cli",
