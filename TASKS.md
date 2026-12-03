@@ -40,7 +40,7 @@ Checks at last commit: typecheck, lint clean; 33 tests pass; Settings verified a
 - [ ] If the `.vcf` blob download fails inside the TWA, switch to `navigator.share({ files })` with the current download as fallback
 - [ ] Revisit **Capacitor** (v1.1) if testers lose data to Chrome clearing site data. It gives app-private storage, but needs Filesystem and Share plugins for the `.vcf` (check hard rule 3 first) and native camera permission wiring
 - [ ] Add a Google Play badge link to the landing page once the app is live
-- [ ] Add a contact email to `privacy.html` if wanted (currently points to GitHub issues)
+- [x] Contact email added to `privacy.html` and the listing copy
 - [ ] Not yet tested on a real phone (also noted in CLAUDE.md)
 
 ## Backlog

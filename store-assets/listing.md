@@ -54,7 +54,7 @@ First release. Build your card, share it as a QR code, scan other people's cards
 | App or game | App |
 | Free or paid | Free |
 | Contains ads | No |
-| Contact email | (needs your public email) |
+| Contact email | jagdeep.s.virdi@gmail.com |
 | Privacy policy URL | https://parichay.jagdeepsinghvirdi.com/privacy.html |
 | Target audience | 18 and over |
 | Appeals to children | No |
