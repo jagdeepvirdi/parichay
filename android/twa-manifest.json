@@ -15,18 +15,30 @@
   "startUrl": "/app/",
   "iconUrl": "https://parichay.jagdeepsinghvirdi.com/icon-512.png",
   "maskableIconUrl": "https://parichay.jagdeepsinghvirdi.com/icon-maskable.png",
-  "webManifestUrl": "https://parichay.jagdeepsinghvirdi.com/manifest.webmanifest",
-  "appVersion": "1.0.0",
+  "signingKey": {
+    "path": "./parichay-release.keystore",
+    "alias": "parichay"
+  },
+  "appVersionName": "1.0.0",
   "appVersionCode": 1,
-  "orientation": "default",
+  "splashScreenFadeOutDuration": 300,
+  "shortcuts": [],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://parichay.jagdeepsinghvirdi.com/manifest.webmanifest",
   "fallbackType": "customtabs",
   "features": {},
-  "alphaDependencies": { "enabled": false },
+  "alphaDependencies": {
+    "enabled": false
+  },
   "enableSiteSettingsShortcut": false,
   "isChromeOSOnly": false,
   "isMetaQuest": false,
   "fullScopeUrl": "https://parichay.jagdeepsinghvirdi.com/app/",
-  "minSdkVersion": 21,
-  "signingKey": { "path": "./parichay-release.keystore", "alias": "parichay" },
-  "generatorApp": "bubblewrap-cli"
+  "minSdkVersion": 24,
+  "orientation": "default",
+  "fingerprints": [],
+  "additionalTrustedOrigins": [],
+  "retainedBundles": [],
+  "displayOverride": [],
+  "appVersion": "1.0.0"
 }

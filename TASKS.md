@@ -1,12 +1,12 @@
 ﻿---
 project: parichay
 created: 2026-11-07T07:25:28Z
-last_updated: 2026-12-02T15:30:00Z
+last_updated: 2026-12-03T08:00:00Z
 ---
 
 # TASKS
 
-## Done: Android / Play Store packaging (2026-12-02)
+## Done: Android / Play Store packaging (2026-12-02, build 2026-12-03)
 
 Route chosen: **Trusted Web Activity (TWA)** via Bubblewrap, wrapping the live PWA at
 `https://parichay.jagdeepsinghvirdi.com/app/`. Package ID: `com.jagdeepsinghvirdi.parichay`. Personal Play account.
@@ -19,13 +19,14 @@ Route chosen: **Trusted Web Activity (TWA)** via Bubblewrap, wrapping the live P
 - [x] Backup and restore in Settings: `src/lib/backup.ts` (pure build/parse/validate), `src/db/backup.ts` (export + atomic replace in a Dexie transaction), two-tap confirm before replacing, 8 new tests (784569c)
 - [x] Pushed to `main`; `/privacy.html` verified live (HTTP 200)
 - [x] Release keystore created: `android/parichay-release.keystore`, alias `parichay` (git-ignored)
+- [x] Built release (2026-12-03): `app-release-bundle.aab` and `app-release-signed.apk` in `android/`, v1.0.0 (code 1), package `com.jagdeepsinghvirdi.parichay`, signature verified. Upload-key SHA-256: `dc9824175c8d2c76c35a8243d84deed7b3b5a4bce27f83f8ffaf4ddf28f23419`
+- [x] Build gotchas fixed: `~/.bubblewrap/config.json` uses junction `C:\jdk17` (spaces in `C:\Program Files` break Bubblewrap's signing step); `splashScreenFadeOutDuration: 300` added to `twa-manifest.json`; Gradle zip pre-placed in `~/.gradle/wrapper/dists` (Java timed out on the redirect). Answer **No** to "apply changes" prompts on rebuild
 
 Checks at last commit: typecheck, lint clean; 33 tests pass; Settings verified at 375px with no overflow.
 
 ## Next (in order)
 
 - [ ] **Back up the keystore and its password** outside the repo (password manager + private Drive/USB). Losing either means no more updates under this key.
-- [ ] Build: in a normal terminal (the `!` prompt has no stdin), `cd android` then `npx @bubblewrap/cli build`. Answer Y to the SDK download; JDK 17 is at `C:\Program Files\Java\jdk-17.0.18`. Produces `app-release-bundle.aab` and `app-release-signed.apk`
 - [ ] Install the signed APK on a real phone and test: camera scan (permission prompt, denied flow), `.vcf` export, backup download and restore, Android back button, offline launch. Expect a URL bar until assetlinks is live
 - [ ] Play Console: create the app, enable **Play App Signing**, upload the `.aab` to a **closed testing** track
 - [ ] Store listing: short and long description, screenshots, icon, privacy policy URL `https://parichay.jagdeepsinghvirdi.com/privacy.html`, Data safety form (no data collected or shared), content rating, target audience
