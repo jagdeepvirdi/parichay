@@ -1,0 +1,15 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.jagdeepsinghvirdi.parichay",
+      "sha256_cert_fingerprints": [
+        "29:68:64:89:6D:5A:B2:22:DC:8B:C0:7A:9D:12:3C:AD:73:40:22:20:26:69:99:5E:90:8E:53:8C:3F:FC:A2:F0",
+        "FA:4A:1F:2C:F5:4C:15:18:0D:BE:C6:A9:5A:CA:56:DA:19:E3:4D:3F:31:00:2C:6C:11:DD:29:27:D7:29:B2:41",
+        "A3:6B:20:FF:BE:ED:9E:39:96:1A:AC:58:35:B7:47:2F:61:C3:6F:73:8D:2E:EB:F4:6B:EF:09:41:27:D2:61:3D",
+        "DC:98:24:17:5C:8D:2C:76:C3:5A:82:43:D8:4D:EE:D7:B3:B5:A4:BC:E2:7F:83:F8:FF:AF:4D:DF:28:F2:34:19"
+      ]
+    }
+  }
+]
