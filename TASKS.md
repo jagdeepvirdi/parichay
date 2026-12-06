@@ -1,7 +1,7 @@
 ﻿---
 project: parichay
 created: 2026-11-07T07:25:28Z
-last_updated: 2026-12-03T08:00:00Z
+last_updated: 2026-12-06T12:00:00Z
 ---
 
 # TASKS
@@ -26,8 +26,11 @@ Route chosen: **Trusted Web Activity (TWA)** via Bubblewrap, wrapping the live P
 
 - [x] v1.0.0 (code 2) crashed on every launch on Honor BVL-N49, Android 17: `IllegalArgumentException: Component class ... does not exist` from `LauncherActivity.onCreate` (androidbrowserhelper 2.8.0 toggles `ManageDataLauncherActivity`, which Bubblewrap leaves out of the manifest when `enableSiteSettingsShortcut` is false). Found via `adb logcat -b crash` over wireless debugging; `R.u` resolved with `android/app/build/outputs/mapping/release/mapping.txt`
 - [x] Fix: declared `ManageDataLauncherActivity` with `android:enabled="false"` in `android/app/src/main/AndroidManifest.xml` (git-ignored, **re-add if Bubblewrap regenerates the manifest**); `appVersionCode` 3. Verified on the phone with a debug-signed build: opens, no crash
-- [ ] Build the release `.aab` signed with the release key (`npx @bubblewrap/cli build` in `android/`, answer **No** to "apply changes"), check `aapt2 dump xmltree` shows `ManageDataLauncherActivity`, upload code 3 to the closed test
+- [x] Built the release `.aab` (code 3), signed with the release key and verified (signature, cert fingerprint, `ManageDataLauncherActivity` present in the manifest): `android/app-release-bundle.aab`
+- [ ] Upload `app-release-bundle.aab` (code 3) to the Play track (Play Console currently shows **Internal testing**; testers still get the crashing code 2 until this is done)
 - [ ] Uninstall the debug-signed test build from the phone before installing the Play update (signature mismatch)
+- [x] Digital Asset Links: `public/.well-known/assetlinks.json` deployed (commit 57e05fc), live and served as `application/json`. Lists the three Play app-signing SHA-256s plus the upload key; which of the three Play certs is current is unknown, so all are included
+- [ ] Confirm on the phone that the URL bar is gone after installing from Play (if not: uninstall, clear Chrome data, reinstall; Chrome caches the first verification result)
 
 Checks at last commit: typecheck, lint clean; 33 tests pass; Settings verified at 375px with no overflow.
 
@@ -37,8 +40,8 @@ Checks at last commit: typecheck, lint clean; 33 tests pass; Settings verified a
 - [ ] Install the signed APK on a real phone and test: camera scan (permission prompt, denied flow), `.vcf` export, backup download and restore, Android back button, offline launch. Expect a URL bar until assetlinks is live
 - [ ] Play Console: create the app, enable **Play App Signing**, upload the `.aab` to a **closed testing** track
 - [ ] Store listing: short and long description, screenshots, icon, privacy policy URL `https://parichay.jagdeepsinghvirdi.com/privacy.html`, Data safety form (no data collected or shared), content rating, target audience
-- [ ] Copy the SHA-256 from Play Console under Setup > App signing and give it to Claude, which will write `public/.well-known/assetlinks.json` (package `com.jagdeepsinghvirdi.parichay`) and deploy. Also add the upload-key SHA-256 (`keytool -list -v -keystore android/parichay-release.keystore`) so local builds verify too
-- [ ] Verify `https://parichay.jagdeepsinghvirdi.com/.well-known/assetlinks.json` returns JSON and the URL bar is gone in the installed app
+- [x] Play app-signing SHA-256s and the upload-key SHA-256 added to `public/.well-known/assetlinks.json` and deployed (see launch-crash section)
+- [x] `https://parichay.jagdeepsinghvirdi.com/.well-known/assetlinks.json` returns JSON (verified live). Still to confirm: the URL bar is gone in the installed app
 - [ ] Recruit **12 testers** for a closed test running **14 days** (required for new personal accounts before applying for production access), then apply for production
 - [ ] Bump `appVersion` and `appVersionCode` in `android/twa-manifest.json` for every release
 
