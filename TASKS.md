@@ -22,6 +22,13 @@ Route chosen: **Trusted Web Activity (TWA)** via Bubblewrap, wrapping the live P
 - [x] Built release (2026-12-03): `app-release-bundle.aab` and `app-release-signed.apk` in `android/`, v1.0.0 (code 1), package `com.jagdeepsinghvirdi.parichay`, signature verified. Upload-key SHA-256: `dc9824175c8d2c76c35a8243d84deed7b3b5a4bce27f83f8ffaf4ddf28f23419`
 - [x] Build gotchas fixed: `~/.bubblewrap/config.json` uses junction `C:\jdk17` (spaces in `C:\Program Files` break Bubblewrap's signing step); `splashScreenFadeOutDuration: 300` added to `twa-manifest.json`; Gradle zip pre-placed in `~/.gradle/wrapper/dists` (Java timed out on the redirect). Answer **No** to "apply changes" prompts on rebuild
 
+### Launch-crash fix (2026-12-06)
+
+- [x] v1.0.0 (code 2) crashed on every launch on Honor BVL-N49, Android 17: `IllegalArgumentException: Component class ... does not exist` from `LauncherActivity.onCreate` (androidbrowserhelper 2.8.0 toggles `ManageDataLauncherActivity`, which Bubblewrap leaves out of the manifest when `enableSiteSettingsShortcut` is false). Found via `adb logcat -b crash` over wireless debugging; `R.u` resolved with `android/app/build/outputs/mapping/release/mapping.txt`
+- [x] Fix: declared `ManageDataLauncherActivity` with `android:enabled="false"` in `android/app/src/main/AndroidManifest.xml` (git-ignored, **re-add if Bubblewrap regenerates the manifest**); `appVersionCode` 3. Verified on the phone with a debug-signed build: opens, no crash
+- [ ] Build the release `.aab` signed with the release key (`npx @bubblewrap/cli build` in `android/`, answer **No** to "apply changes"), check `aapt2 dump xmltree` shows `ManageDataLauncherActivity`, upload code 3 to the closed test
+- [ ] Uninstall the debug-signed test build from the phone before installing the Play update (signature mismatch)
+
 Checks at last commit: typecheck, lint clean; 33 tests pass; Settings verified at 375px with no overflow.
 
 ## Next (in order)
